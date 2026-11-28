@@ -22,5 +22,9 @@ jobs:
       - name: Report complete dependency audit
         continue-on-error: true
         run: npm audit --audit-level=high
+      - name: Check operational scripts
+        run: |
+          node --check scripts/deploy.js
+          node --check scripts/mint.js
       - name: Compile contracts
         run: npm run compile
