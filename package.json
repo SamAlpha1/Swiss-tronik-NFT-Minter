@@ -6,7 +6,8 @@
   "scripts": {
     "compile": "hardhat build",
     "deploy": "hardhat run scripts/deploy.js --network swisstronik",
-    "mint": "hardhat run scripts/mint.js --network swisstronik"
+    "mint": "hardhat run scripts/mint.js --network swisstronik",
+    "test": "node --test"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-ethers": "4.2.3",
