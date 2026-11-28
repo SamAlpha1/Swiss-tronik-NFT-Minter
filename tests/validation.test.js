@@ -14,6 +14,11 @@ test("rejects empty, relative, and unsupported metadata URIs", () => {
   }
 });
 
+test("rejects metadata URIs exceeding the on-chain input bound", () => {
+  const oversized = "https://metadata.example/" + "x".repeat(2048);
+  assert.throws(() => validateTokenUri(oversized), /2048 characters/);
+});
+
 test("rejects credentials, fragments, and whitespace", () => {
   for (const value of [
     "https://user:secret@metadata.example/1.json",
