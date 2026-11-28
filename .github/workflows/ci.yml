@@ -26,5 +26,7 @@ jobs:
         run: |
           node --check scripts/deploy.js
           node --check scripts/mint.js
+      - name: Test metadata URI validation
+        run: npm test
       - name: Compile contracts
         run: npm run compile
