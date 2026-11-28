@@ -3,6 +3,9 @@ export function validateTokenUri(value) {
     throw new Error("TOKEN_URI is required.");
   }
   const uri = value.trim();
+  if (uri.length > 2048) {
+    throw new Error("TOKEN_URI must not exceed 2048 characters.");
+  }
   if (/\\s/.test(uri)) {
     throw new Error("TOKEN_URI must not contain whitespace.");
   }
