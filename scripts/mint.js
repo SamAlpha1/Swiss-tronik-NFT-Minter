@@ -1,4 +1,5 @@
 import hre from "hardhat";
+import { validateTokenUri } from "./validation.js";
 
 async function main() {
   const expectedChainId = Number(process.env.SWTR_CHAIN_ID || 1291);
@@ -23,8 +24,7 @@ async function main() {
     throw new Error("RECIPIENT must be a valid non-zero address");
   }
 
-  const tokenUri = process.env.TOKEN_URI?.trim();
-  if (!tokenUri) throw new Error("TOKEN_URI is required");
+  const tokenUri = validateTokenUri(process.env.TOKEN_URI);
 
   const nft = await ethers.getContractAt("SamAlphaNFT", address, signer);
   const owner = await nft.owner();
