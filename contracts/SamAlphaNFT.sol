@@ -13,6 +13,7 @@ contract SamAlphaNFT is ERC721URIStorage, Ownable {
     {}
 
     function mint(address to, string calldata uri) external onlyOwner returns (uint256 tokenId) {
+        require(bytes(uri).length > 0, "empty token URI");
         tokenId = nextTokenId++;
         _safeMint(to, tokenId);
         _setTokenURI(tokenId, uri);
