@@ -1,7 +1,15 @@
 import hre from "hardhat";
 
 async function main() {
+  const expectedChainId = Number(process.env.SWTR_CHAIN_ID || 1291);
+  if (!Number.isSafeInteger(expectedChainId) || expectedChainId <= 0) {
+    throw new Error("SWTR_CHAIN_ID must be a positive safe integer.");
+  }
   const { ethers } = await hre.network.create();
+  const network = await ethers.provider.getNetwork();
+  if (network.chainId !== BigInt(expectedChainId)) {
+    throw new Error(`Refusing mint: connected chain ${network.chainId} does not match expected chain ${expectedChainId}.`);
+  }
   const address = process.env.NFT_ADDRESS;
   if (!address || !ethers.isAddress(address)) {
     throw new Error("NFT_ADDRESS must be a valid contract address");
@@ -11,7 +19,7 @@ async function main() {
   if (!signer) throw new Error("PRIVATE_KEY must configure a funded signer");
 
   const recipient = process.env.RECIPIENT || signer.address;
-  if (!ethers.isAddress(recipient) || recipient === ethers.ZeroAddress) {
+  if (!ethers.isAddress(recipient) || recipient.toLowerCase() === ethers.ZeroAddress.toLowerCase()) {
     throw new Error("RECIPIENT must be a valid non-zero address");
   }
 
